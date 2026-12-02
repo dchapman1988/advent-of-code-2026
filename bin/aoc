@@ -1,0 +1,11 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Usage: bin/aoc <day>   e.g. bin/aoc 1 (reads input/day01.txt)
+root = File.expand_path('..', __dir__)
+day = format('day%02d', Integer(ARGV.fetch(0) { abort 'usage: bin/aoc <day>' }))
+
+require File.join(root, 'lib', day)
+
+input = File.read(File.join(root, 'input', "#{day}.txt"))
+puts Object.const_get(day.capitalize).part1(input)

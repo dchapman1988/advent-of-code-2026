@@ -1,0 +1,3 @@
+# Puzzle inputs are per-user and AoC asks that they not be redistributed.
+/input/*
+!/input/.keep
