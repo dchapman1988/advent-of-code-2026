@@ -8,4 +8,8 @@ day = format('day%02d', Integer(ARGV.fetch(0) { abort 'usage: bin/aoc <day>' }))
 require File.join(root, 'lib', day)
 
 input = File.read(File.join(root, 'input', "#{day}.txt"))
-puts Object.const_get(day.capitalize).part1(input)
+solver = Object.const_get(day.capitalize)
+
+%i[part1 part2].select { solver.respond_to?(it) }.each do |part|
+  puts "#{part}: #{solver.public_send(part, input)}"
+end

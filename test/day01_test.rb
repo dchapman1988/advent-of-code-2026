@@ -16,4 +16,8 @@ class Day01Test < Minitest::Test
   def test_part1_ignores_trailing_blank_lines
     assert_equal 186_276, Day01.part1("#{EXAMPLE}\n\n")
   end
+
+  def test_part2_multiplies_the_three_least_common_ids
+    assert_equal 193_050, Day01.part2(EXAMPLE)
+  end
 end

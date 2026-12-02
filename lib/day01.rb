@@ -2,17 +2,19 @@
 
 # Day 1: Dusty Shed
 module Day01
-  MOST_COMMON = 3
+  COUNT = 3
 
-  module_function
+  class << self
+    # Product of the IDs that appear most often in the list.
+    def part1(input) = product_of(id_counts(input).max_by(COUNT, &:last))
 
-  # Product of the IDs that appear most often in the list.
-  def part1(input)
-    input.split
-         .map { Integer(it) }
-         .tally
-         .max_by(MOST_COMMON) { |_id, count| count }
-         .map(&:first)
-         .reduce(:*)
+    # Product of the IDs that appear least often in the list.
+    def part2(input) = product_of(id_counts(input).min_by(COUNT, &:last))
+
+    private
+
+    def id_counts(input) = input.split.map { Integer(it) }.tally
+
+    def product_of(id_counts) = id_counts.map(&:first).reduce(:*)
   end
 end
