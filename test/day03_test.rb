@@ -4,7 +4,7 @@ require 'minitest/autorun'
 require 'day03'
 
 class Day03Test < Minitest::Test
-  EXAMPLES = [
+  PART1_EXAMPLES = [
     [1, %w[#...# ..... ..... ..... #...#]],
     [1, %w[.#..# ..... ..... .#..# .....]],
     [1, %w[..... ..... .##.. .##.. .....]],
@@ -17,10 +17,27 @@ class Day03Test < Minitest::Test
     [30, %w[##### ##### ##### ##### #####]]
   ].freeze
 
-  EXAMPLES.each_with_index do |(squares, rows), index|
-    define_method("test_part1_example_#{index + 1}_has_#{squares}_squares") do
-      assert_equal squares, Day03.part1(rows.join("\n"))
+  PART2_EXAMPLES = [
+    [1, %w[#...# ..... ..... ..... #...#]],
+    [1, %w[.#... ....# ..... #.... ...#.]],
+    [1, %w[..#.. ..... #...# ..... ..#..]],
+    [1, %w[....#.. ....... #...... ....... ......# ....... ..#....]],
+    [6, %w[#..#..# ....... ....... #..#..# ....... ....... #..#..#]],
+    [6, %w[..#.... ....#.. .#....# ...#... #....#. ..#.... ....#..]],
+    [5, %w[#.### .##.# ##.## .#.#. .##.#]],
+    [196, %w[####### ####### ####### ####### ####### ####### #######]]
+  ].freeze
+
+  { part1: PART1_EXAMPLES, part2: PART2_EXAMPLES }.each do |part, examples|
+    examples.each_with_index do |(squares, rows), index|
+      define_method("test_#{part}_example_#{index + 1}_has_#{squares}_squares") do
+        assert_equal squares, Day03.public_send(part, rows.join("\n"))
+      end
     end
+  end
+
+  def test_part1_ignores_rotated_squares
+    assert_equal 0, Day03.part1(%w[.#... ....# ..... #.... ...#.].join("\n"))
   end
 
   def test_part1_ignores_a_trailing_newline
