@@ -37,4 +37,12 @@ class Day05Test < Minitest::Test
   def test_part1_reads_buttons_across_lines
     assert_equal 4268, Day05.part1(BUTTONS.tr(' ', "\n"))
   end
+
+  def test_part2_sums_every_number_the_screen_can_show
+    assert_equal 35_332_647, Day05.part2(BUTTONS)
+  end
+
+  def test_part2_stops_at_four_digits
+    assert_equal 6170, Day05.part2('[5]') # 0 + 5 + 55 + 555 + 5555
+  end
 end

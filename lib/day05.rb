@@ -3,6 +3,7 @@
 # Day 5: Rhythmic Factory
 module Day05
   MAX_PRESSES = 3
+  MAX_SCREEN_VALUE = 9999 # the screen shows at most four digits
 
   # One button label such as `9`, `*9`, `/2`, `1->9`, `oct` or `bksp`.
   BUTTON = %r{
@@ -19,9 +20,12 @@ module Day05
     # Sum of every number the microwave can show within three button presses.
     def part1(input) = reachable(input).sum
 
+    # Sum of every number the screen can show after any number of presses.
+    def part2(input) = screen_values(input).sum
+
     # Every number reachable from 0 in at most three presses, each listed once.
     def reachable(input)
-      buttons = input.scan(/\[([^\]]+)\]/).flatten
+      buttons = parse_buttons(input)
       Enumerator.produce([0]) { |values| next_values(values, buttons) }.take(MAX_PRESSES + 1).flatten.uniq
     end
 
@@ -39,6 +43,8 @@ module Day05
 
     private
 
+    def parse_buttons(input) = input.scan(/\[([^\]]+)\]/).flatten
+
     # The named parts of a button label, e.g. { from: '1', to: '9' } for `1->9`.
     def parse(button)
       match = BUTTON.match(button) || raise(ArgumentError, "unknown button: [#{button}]")
@@ -46,5 +52,23 @@ module Day05
     end
 
     def next_values(values, buttons) = values.product(buttons).map { |value, button| press(button, value) }.uniq
+
+    # Every number the screen can reach. A press that would pass four digits does
+    # nothing, so it leads to no new number.
+    def screen_values(input)
+      buttons = parse_buttons(input)
+      seen = Set[0]
+      frontier = [0]
+      frontier = unseen_values(frontier, buttons, seen) until frontier.empty?
+      seen
+    end
+
+    # Numbers one press from `values` that fit on the screen; adds them to `seen`.
+    def unseen_values(values, buttons, seen)
+      values.product(buttons).filter_map do |value, button|
+        shown = press(button, value)
+        shown if shown <= MAX_SCREEN_VALUE && seen.add?(shown)
+      end
+    end
   end
 end
